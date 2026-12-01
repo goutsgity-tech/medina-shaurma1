@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ШАУРМА МЕДИНА — Меню и предзаказ</title>
+  <meta name="description" content="ШАУРМА МЕДИНА (@cafe_shaurma_medina) — халяль шаурма с предзаказом без очереди. Тел: +375-29-762-16-31." />
+  <meta name="theme-color" content="#181818" />
+
+  <!-- Google Fonts: Montserrat (заголовки, цены, кнопки) + Inter (описания) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Montserrat', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            graphite: '#181818',
+            graphiteLight: '#1E1E1E',
+            card: '#222222',
+            cardBorder: '#2E2E2E',
+            gold: '#ECC92B',
+            goldHover: '#F6D749',
+            chili: '#D92B24',
+            halal: '#27AE60',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: #181818;
+      color: #FFFFFF;
+      overflow-x: hidden;
+      min-height: 100dvh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a {
+      touch-action: manipulation;
+    }
+
+    /* Защита от автозума на iOS */
+    input, select, textarea {
+      font-size: 16px;
+    }
+
+    .photo-fallback {
+      background: linear-gradient(135deg, #2B241C 0%, #1A1A1A 100%);
+    }
+
+    .card-surface {
+      background-color: #222222;
+      border: 1px solid #2E2E2E;
+      border-radius: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .card-surface:hover {
+        transform: translateY(-2px);
+        border-color: rgba(236, 201, 43, 0.4);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    .modal-sheet {
+      max-height: 92vh;
+      max-height: 92dvh;
+    }
+
+    .safe-bottom {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+
+    .floating-cart-offset {
+      bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-animate {
+      animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-animate {
+      animation: toastIn 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased pb-28 selection:bg-[#ECC92B] selection:text-[#181818]">
+
+  <!-- ===================================================================== -->
+  <!-- 1. ВЕРХНЯЯ ШАПКА: ЛОГОТИП, «ШАУРМА МЕДИНА», ХАЛЯЛЬ, ЗВОНОК И КОРЗИНА  -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-[#181818]/95 backdrop-blur-md border-b border-white/[0.08]">
+    <div class="max-w-[1200px] mx-auto px-3.5 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-3">
+      <!-- Левая часть: логотип, название, бейдж Халяль и контакты -->
+      <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#222222] border border-[#2E2E2E] flex items-center justify-center shrink-0 overflow-hidden shadow-md">
+          <svg viewBox="0 0 64 64" class="w-9 h-9 sm:w-10 sm:h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="30.5" y="5" width="3" height="11" rx="1.5" fill="#ECC92B" />
+            <rect x="27" y="13.5" width="10" height="3" rx="1.5" fill="#ECC92B" />
+            <path d="M16 23.5C21 17.5 31 19 37 18.5C43 18 48 16.5 50 15C49 20.5 43.5 23.5 36 23.5C29 23.5 21.5 22 16 23.5Z" fill="#D92B24" />
+            <path d="M9.5 32.5C11.5 31 14 31.8 14.8 33.8C12.5 34.4 10.5 34 9.5 32.5Z" fill="#D92B24" />
+            <text x="33" y="34" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-style="italic" font-weight="800" font-size="9.5">Шаурма</text>
+            <text x="33" y="44" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-style="italic" font-weight="800" font-size="9.5">Медина</text>
+            <path d="M23 50.5L41 48.5" stroke="#ECC92B" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M32 49.5L32.8 58.5" stroke="#ECC92B" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <span class="font-display text-[15px] sm:text-xl font-black tracking-tight leading-none whitespace-nowrap">
+              <span class="text-white">ШАУРМА</span>
+              <span class="text-[#ECC92B]">МЕДИНА</span>
+            </span>
+
+            <span
+              class="inline-flex items-center justify-center w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#27AE60] text-white shrink-0 shadow-sm border border-white/20"
+              title="100% Халяль"
+              aria-label="100% Халяль"
+            >
+              <span class="flex flex-col items-center leading-none">
+                <span class="text-[8px] sm:text-[10px] font-bold">حلال</span>
+                <span class="text-[5px] sm:text-[6px] font-display font-extrabold tracking-wider uppercase mt-0.5">HALAL</span>
+              </span>
+            </span>
+          </div>
+
+          <div class="mt-0.5 sm:mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] sm:text-xs">
+            <span class="text-[#ECC92B] font-semibold leading-tight truncate max-w-[195px] sm:max-w-none">Предзаказ без очереди</span>
+            <span class="hidden md:inline text-white/20">•</span>
+            <a href="tel:+375297621631" class="hidden sm:inline font-display font-bold text-white/90 hover:text-[#ECC92B] transition-colors">
+              +375-29-762-16-31
+            </a>
+            <span class="hidden lg:inline text-white/20">•</span>
+            <a
+              href="https://instagram.com/cafe_shaurma_medina"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hidden lg:inline text-[#A8A8A8] hover:text-white transition-colors"
+            >
+              @cafe_shaurma_medina
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Правая часть: мобильная кнопка звонка + кнопка корзины -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="tel:+375297621631"
+          aria-label="Позвонить +375-29-762-16-31"
+          class="sm:hidden w-10 h-10 rounded-xl bg-[#222222] active:scale-95 border border-[#2E2E2E] flex items-center justify-center text-[#ECC92B] transition-transform"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+        </a>
+
+        <button
+          id="headerCartBtn"
+          type="button"
+          aria-label="Открыть корзину"
+          class="h-10 sm:h-11 px-3 sm:px-4 rounded-xl bg-[#222222] hover:bg-[#2A2A2A] active:scale-95 border border-[#2E2E2E] hover:border-[#ECC92B]/60 flex items-center gap-2 sm:gap-2.5 transition-all cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[#ECC92B] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z" />
+          </svg>
+          <span class="hidden sm:inline font-display text-xs font-bold text-white">Корзина</span>
+          <span id="headerCartTotal" class="hidden md:inline font-display text-xs font-extrabold text-[#ECC92B] tabular-nums">0,00 р.</span>
+          <span
+            id="headerCartBadge"
+            class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#D92B24] text-white font-display text-[11px] font-extrabold flex items-center justify-center tabular-nums"
+          >0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. СЕКЦИЯ КАТАЛОГА: «НАШЕ МЕНЮ», ФИЛЬТРЫ, ШАУРМА И КОМБО              -->
+  <!-- ===================================================================== -->
+  <main id="catalog" class="max-w-[1200px] mx-auto px-3.5 sm:px-6 pt-6 sm:pt-12 pb-10 sm:pb-12">
+    <div class="text-center mb-6 sm:mb-10">
+      <h1
+        class="font-display font-black uppercase text-white tracking-[0.04em] leading-tight"
+        style="font-size: clamp(26px, 5vw, 42px);"
+      >
+        НАШЕ МЕНЮ
+      </h1>
+
+      <div id="categoryTabs" class="mt-4 sm:mt-5 flex items-center justify-center gap-2 overflow-x-auto no-scrollbar py-0.5"></div>
+    </div>
+
+    <div class="space-y-10 sm:space-y-14">
+      <!-- Каталог 1: Шаурма -->
+      <section id="shawarmaSection" aria-labelledby="shawarmaHeading">
+        <div class="flex items-center justify-between gap-3 mb-4 sm:mb-5">
+          <h2 id="shawarmaHeading" class="font-display text-lg sm:text-2xl font-black text-white tracking-tight">
+            Шаурма
+          </h2>
+          <span class="font-display text-xs font-semibold text-[#A8A8A8]">9 позиций</span>
+        </div>
+        <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
+      </section>
+
+      <!-- Каталог 2: Комбо (единый формат карточек с шаурмой) -->
+      <section id="comboSection" aria-labelledby="comboHeading">
+        <div class="flex items-center justify-between gap-3 mb-4 sm:mb-5">
+          <h2 id="comboHeading" class="font-display text-lg sm:text-2xl font-black text-white tracking-tight">
+            Комбо
+          </h2>
+          <span class="font-display text-xs font-semibold text-[#A8A8A8]">2 набора</span>
+        </div>
+        <div id="comboGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 3. МИНИМАЛЬНЫЙ ФУТЕР                                                  -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-white/[0.06] mt-4 sm:mt-6">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-6 sm:py-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-[#A8A8A8]">
+      <div class="font-display font-bold text-white/90">© Шаурма Медина</div>
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <a href="tel:+375297621631" class="font-display font-bold text-[#ECC92B] hover:text-[#F6D749] py-1 transition-colors">
+          +375-29-762-16-31
+        </a>
+        <span class="text-white/15">•</span>
+        <a
+          href="https://instagram.com/cafe_shaurma_medina"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-white py-1 transition-colors"
+        >
+          @cafe_shaurma_medina
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Всплывающее уведомление о добавлении -->
+  <div
+    id="addToast"
+    class="hidden fixed top-[70px] sm:top-20 left-1/2 -translate-x-1/2 z-50 max-w-[calc(100vw-2rem)] truncate px-4 py-2 rounded-full bg-[#ECC92B] text-[#141414] font-display text-xs font-extrabold shadow-xl pointer-events-none"
+  >
+    +1 в корзину
+  </div>
+
+  <!-- Плавающая нижняя панель корзины -->
+  <div id="floatingCartBar" class="hidden fixed floating-cart-offset left-3.5 right-3.5 sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-md z-40">
+    <button
+      id="openCartBtn"
+      type="button"
+      class="w-full min-h-[54px] px-4 sm:px-5 rounded-2xl bg-[#ECC92B] hover:bg-[#F6D749] active:scale-[0.99] text-[#141414] font-display font-extrabold shadow-2xl shadow-black/80 flex items-center justify-between gap-3 transition-all cursor-pointer"
+    >
+      <span id="cartBarSummary" class="text-[13px] sm:text-base tabular-nums truncate">
+        Корзина · 0 шт · 0,00 р.
+      </span>
+      <span class="text-[13px] sm:text-sm whitespace-nowrap shrink-0">
+        Оформить →
+      </span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- МОДАЛКА ДОБАВОК И ИСКЛЮЧЕНИЙ                                          -->
+  <!-- ===================================================================== -->
+  <div id="addonsModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm overscroll-none flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true">
+    <div class="modal-animate modal-sheet w-full sm:max-w-md bg-[#212121] border-t sm:border border-white/[0.08] rounded-t-2xl sm:rounded-2xl flex flex-col overflow-hidden">
+      <div class="sm:hidden pt-2.5 pb-1 flex justify-center shrink-0">
+        <span class="w-10 h-1 rounded-full bg-white/20"></span>
+      </div>
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-white/[0.08] flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <h3 id="amTitle" class="font-display text-base font-extrabold text-white truncate"></h3>
+          <p id="amSubtitle" class="text-xs text-[#A8A8A8] mt-0.5"></p>
+        </div>
+        <button id="amCloseBtn" type="button" aria-label="Закрыть" class="w-10 h-10 rounded-xl bg-white/[0.08] active:bg-white/[0.16] text-[#A8A8A8] hover:text-white flex items-center justify-center cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto overscroll-contain flex-1 space-y-5">
+        <div id="amLavashWrap" class="hidden space-y-2">
+          <div class="font-display text-xs font-bold uppercase tracking-wider text-[#A8A8A8]">Лаваш</div>
+          <div id="amLavashBtns" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="font-display text-xs font-bold uppercase tracking-wider text-[#A8A8A8]">Добавки</div>
+          <div id="amAddonsList" class="grid grid-cols-1 gap-2"></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="font-display text-xs font-bold uppercase tracking-wider text-[#A8A8A8]">Убрать из состава (бесплатно)</div>
+          <div id="amExclusionsList" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div class="p-4 safe-bottom border-t border-white/[0.08] bg-[#1A1A1A] shrink-0">
+        <button id="amConfirmBtn" type="button" class="w-full min-h-[48px] px-4 rounded-xl bg-[#ECC92B] hover:bg-[#F6D749] active:scale-[0.99] text-[#141414] font-display font-extrabold text-sm flex items-center justify-between transition-all cursor-pointer">
+          <span>Добавить в корзину</span>
+          <span id="amTotalPrice" class="tabular-nums">0,00 р.</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- МОДАЛКА КОРЗИНЫ, ОФОРМЛЕНИЯ И СТАТУСА ЗАКАЗА                          -->
+  <!-- ===================================================================== -->
+  <div id="cartModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm overscroll-none flex items-end sm:items-center justify-center sm:p-4" role="dialog" aria-modal="true">
+    <div class="modal-animate modal-sheet w-full sm:max-w-lg bg-[#212121] border-t sm:border border-white/[0.08] rounded-t-2xl sm:rounded-2xl flex flex-col overflow-hidden">
+      <div class="sm:hidden pt-2.5 pb-1 flex justify-center shrink-0">
+        <span class="w-10 h-1 rounded-full bg-white/20"></span>
+      </div>
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-white/[0.08] flex items-center justify-between shrink-0">
+        <h3 id="cartModalTitle" class="font-display text-base font-extrabold text-white">Корзина</h3>
+        <button id="cartCloseBtn" type="button" aria-label="Закрыть" class="w-10 h-10 rounded-xl bg-white/[0.08] active:bg-white/[0.16] text-[#A8A8A8] hover:text-white flex items-center justify-center cursor-pointer shrink-0">✕</button>
+      </div>
+      <div id="cartModalBody" class="p-4 sm:p-5 safe-bottom overflow-y-auto overscroll-contain flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ЛОГИКА ПРИЛОЖЕНИЯ                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. КОНФИГУРАЦИЯ (ДЛЯ ПОДКЛЮЧЕНИЯ TELEGRAM-БОТА)
+      // =====================================================================
+      const SHOP_CONFIG = {
+        SHOP_NAME: 'ШАУРМА МЕДИНА',
+        PHONE: '+375-29-762-16-31',
+        INSTAGRAM: '@cafe_shaurma_medina',
+        TELEGRAM_BOT_TOKEN: '',
+        TELEGRAM_CHAT_ID: '',
+      };
+
+      // =====================================================================
+      // 2. ДАННЫЕ МЕНЮ — 9 ПОЗИЦИЙ ШАУРМЫ + 2 КОМБО
+      // =====================================================================
+      const SHAWARMA_ADDONS = [
+        { id: 'ad-chicken', name: 'Мясо курицы 50г', price: 3.0 },
+        { id: 'ad-fries', name: 'Картофель фри', price: 2.0 },
+        { id: 'ad-cheese', name: 'Сыр', price: 2.0 },
+        { id: 'ad-jalapeno', name: 'Халапеньо', price: 2.0 },
+        { id: 'ad-mushrooms', name: 'Грибы', price: 2.0 },
+        { id: 'ad-carrot', name: 'Морковь по-корейски', price: 2.0 },
+        { id: 'ad-spicy', name: 'Острый соус', price: 1.0 },
+        { id: 'ad-onion', name: 'Лук', price: 1.0 },
+      ];
+
+      const FREE_EXCLUSIONS = ['Без лука', 'Без помидоров', 'Без капусты'];
+      const FALLBACK_PHOTO = 'https://placehold.co/700x525/222222/ECC92B?text=%D0%A8%D0%B0%D1%83%D1%80%D0%BC%D0%B0+%D0%9C%D0%B5%D0%B4%D0%B8%D0%BD%D0%B0';
+
+      const MENU_ITEMS = [
+        {
+          id: 'sh-medina',
+          isHit: true,
+          name: 'Шаурма Медина',
+          desc: 'Лаваш, куриное мясо, капуста, огурец, свежий помидор, соус чесночный, соус фирменный',
+          photo: 'images (2).jpg',
+          sizes: [
+            { label: 'M', weight: '300 г', price: 8.0 },
+            { label: 'L', weight: '400 г', price: 10.0 },
+            { label: 'XL', weight: '450 г', price: 12.0 },
+            { label: 'XXL', weight: '700 г', price: 17.0 },
+          ],
+        },
+        {
+          id: 'sh-bbq',
+          isHit: false,
+          name: 'Шаурма Барбекю',
+          desc: 'Лаваш, куриное мясо, капуста, огурец, свежий помидор, соус чесночный, соус барбекю',
+          photo: 'images (3).jpg',
+          sizes: [
+            { label: 'M', weight: '300 г', price: 9.0 },
+            { label: 'L', weight: '400 г', price: 11.0 },
+            { label: 'XL', weight: '450 г', price: 13.0 },
+            { label: 'XXL', weight: '700 г', price: 19.0 },
+          ],
+        },
+        {
+          id: 'sh-turkish',
+          isHit: false,
+          name: 'Шаурма по-Турецки',
+          desc: 'Лаваш, куриное мясо, капуста, лук, огурец, свежий помидор, соус чесночный, соус фирменный',
+          photo: 'images (6).jpg',
+          sizes: [
+            { label: 'M', weight: '300 г', price: 9.0 },
+            { label: 'L', weight: '400 г', price: 11.0 },
+            { label: 'XL', weight: '450 г', price: 13.0 },
+            { label: 'XXL', weight: '700 г', price: 19.0 },
+          ],
+        },
+        {
+          id: 'sh-arab',
+          isHit: true,
+          name: 'Шаурма Арабская',
+          desc: 'Лаваш, куриное мясо, картофель фри, капуста, огурец, свежий помидор, соус чесночный, соус фирменный',
+          photo: 'images (7).jpg',
+          sizes: [
+            { label: 'M', weight: '300 г', price: 9.0 },
+            { label: 'L', weight: '400 г', price: 11.0 },
+            { label: 'XL', weight: '450 г', price: 13.0 },
+            { label: 'XXL', weight: '700 г', price: 19.0 },
+          ],
+        },
+        {
+          id: 'sh-mexican',
+          isHit: false,
+          name: 'Шаурма по-Мексикански',
+          desc: 'Лаваш, куриное мясо, капуста, огурец, халапеньо, свежий помидор, соус чесночный, соус фирменный',
+          photo: 'images (3).jpg',
+          sizes: [
+            { label: 'M', weight: '300 г', price: 9.0 },
+            { label: 'L', weight: '400 г', price: 11.0 },
+            { label: 'XL', weight: '450 г', price: 13.0 },
+            { label: 'XXL', weight: '700 г', price: 19.0 },
+          ],
+        },
+        {
+          id: 'sh-cheese',
+          isHit: true,
+          hasLavashChoice: true,
+          name: 'Шаурма Сырная',
+          desc: 'Лаваш сырный или обычный, куриное мясо, сыр, капуста, огурец, свежий помидор, соус сырный, соус чесночный',
+          photo: 'images (5).jpg',
+          sizes: [
+            { label: 'M', weight: '300 г', price: 10.0 },
+            { label: 'L', weight: '400 г', price: 12.0 },
+            { label: 'XL', weight: '450 г', price: 14.0 },
+            { label: 'XXL', weight: '700 г', price: 21.0 },
+          ],
+        },
+        {
+          id: 'sh-falafel',
+          isHit: false,
+          isLightBg: true,
+          name: 'Шаурма Фалафель',
+          desc: 'Лаваш, фалафель, капуста, огурец, помидоры, лук, соус чесночный, соус фирменный',
+          photo: 'images (8).jpg',
+          photoStyle: 'filter: brightness(0.95) contrast(1.04);',
+          sizes: [
+            { label: 'M', weight: '300 г', price: 10.0 },
+            { label: 'L', weight: '400 г', price: 12.0 },
+          ],
+        },
+        {
+          id: 'sh-pineapple',
+          isHit: false,
+          name: 'Шаурма с ананасами',
+          desc: 'Лаваш, куриное мясо, ананас, соус чесночный, соус фирменный',
+          photo: 'images (4).jpg',
+          sizes: [
+            { label: 'M', weight: '300 г', price: 10.0 },
+            { label: 'L', weight: '400 г', price: 12.0 },
+          ],
+        },
+        {
+          id: 'sh-fantasy',
+          isHit: false,
+          name: 'Шаурма Фантазия',
+          desc: 'Лаваш, куриное мясо, грибы, капуста, огурец, свежий помидор, соус сырный, соус чесночный, соус фирменный',
+          photo: 'images (2).jpg',
+          sizes: [
+            { label: 'M', weight: '300 г', price: 10.0 },
+            { label: 'L', weight: '400 г', price: 12.0 },
+            { label: 'XL', weight: '450 г', price: 14.0 },
+            { label: 'XXL', weight: '700 г', price: 21.0 },
+          ],
+        },
+      ];
+
+      const COMBO_SAUCES = ['Сырный', 'Чесночный', 'Барбекю', 'Фирменный'];
+
+      const COMBO_ITEMS = [
+        {
+          id: 'cb-shaurma-cola',
+          isHit: true,
+          name: 'Комбо: Шаурма + Наггетсы',
+          desc: 'Шаурма 300 г, наггетсы 6 шт, соус на выбор, кока-кола 0,5 л',
+          price: 15.0,
+          photo: 'images (2).jpg',
+        },
+        {
+          id: 'cb-shaurma-fries',
+          isHit: false,
+          name: 'Комбо: Шаурма + Картошка фри',
+          desc: 'Шаурма 300 г, картошка фри 120 г, соус на выбор',
+          price: 13.0,
+          photo: 'images (6).jpg',
+        },
+      ];
+
+      const CATEGORIES = [
+        { id: 'all', label: 'Все' },
+        { id: 'shawarma', label: 'Шаурма' },
+        { id: 'combo', label: 'Комбо' },
+      ];
+
+      // =====================================================================
+      // 3. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И ХРАНЕНИЕ КОРЗИНЫ
+      // =====================================================================
+      const STORAGE_KEY = 'medina_shaurma_cart_v1';
+
+      const state = {
+        cart: [],
+        activeCategory: 'all',
+        selectedSizes: {},
+        selectedSauces: {},
+        paymentMethod: 'Картой',
+        customerName: '',
+        customerPhone: '',
+        customerComment: '',
+        modalView: 'cart',
+        activeOrder: null,
+        toastTimer: null,
+        amItem: null,
+        amLavash: 'Сырный лаваш',
+        amAddons: new Set(),
+        amExclusions: new Set(),
+      };
+
+      // Экранирование HTML для безопасного вывода пользовательских значений
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatPrice(value) {
+        return `${Number(value).toFixed(2).replace('.', ',')} р.`;
+      }
+
+      function getSizeIdx(item) {
+        const idx = state.selectedSizes[item.id];
+        if (typeof idx === 'number' && idx >= 0 && idx < item.sizes.length) {
+          return idx;
+        }
+        return 0;
+      }
+
+      function getSelectedSauce(item) {
+        const saved = state.selectedSauces[item.id];
+        return COMBO_SAUCES.includes(saved) ? saved : COMBO_SAUCES[0];
+      }
+
+      function loadCart() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.cart = parsed.filter(
+              (entry) =>
+                entry &&
+                typeof entry.key === 'string' &&
+                typeof entry.name === 'string' &&
+                typeof entry.price === 'number' &&
+                typeof entry.qty === 'number' &&
+                entry.qty > 0
+            );
+          }
+        } catch (err) {
+          console.warn('Не удалось прочитать корзину из localStorage:', err);
+          state.cart = [];
+        }
+      }
+
+      function saveCart() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
+        } catch (err) {
+          console.warn('Не удалось сохранить корзину в localStorage:', err);
+        }
+      }
+
+      function getTotalCount() {
+        return state.cart.reduce((sum, entry) => sum + entry.qty, 0);
+      }
+
+      function getTotalPrice() {
+        return state.cart.reduce((sum, entry) => sum + entry.price * entry.qty, 0);
+      }
+
+      function syncBodyScrollLock() {
+        const addonsHidden = document.getElementById('addonsModal').classList.contains('hidden');
+        const cartHidden = document.getElementById('cartModal').classList.contains('hidden');
+        document.body.classList.toggle('overflow-hidden', !(addonsHidden && cartHidden));
+      }
+
+      // =====================================================================
+      // 4. ОПЕРАЦИИ С КОРЗИНОЙ И УВЕДОМЛЕНИЯ
+      // =====================================================================
+      function showToast(message) {
+        const toast = document.getElementById('addToast');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('hidden', 'toast-animate');
+        void toast.offsetWidth;
+        toast.classList.add('toast-animate');
+
+        clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('toast-animate');
+        }, 1500);
+      }
+
+      function updateCartUI() {
+        const count = getTotalCount();
+        const totalFormatted = formatPrice(getTotalPrice());
+
+        const badgeEl = document.getElementById('headerCartBadge');
+        const totalEl = document.getElementById('headerCartTotal');
+        const barEl = document.getElementById('floatingCartBar');
+        const summaryEl = document.getElementById('cartBarSummary');
+
+        if (badgeEl) badgeEl.textContent = String(count);
+        if (totalEl) totalEl.textContent = totalFormatted;
+        if (summaryEl) summaryEl.textContent = `Корзина · ${count} шт · ${totalFormatted}`;
+        if (barEl) barEl.classList.toggle('hidden', count === 0);
+      }
+
+      function addToCart(entry) {
+        const existing = state.cart.find((item) => item.key === entry.key);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({
+            key: entry.key,
+            id: entry.id,
+            name: entry.name,
+            price: entry.price,
+            details: entry.details || '',
+            qty: 1,
+          });
+        }
+        saveCart();
+        updateCartUI();
+        showToast(`+1 · ${entry.name}`);
+      }
+
+      function changeQty(key, delta) {
+        const idx = state.cart.findIndex((item) => item.key === key);
+        if (idx === -1) return;
+
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) {
+          state.cart.splice(idx, 1);
+        }
+
+        saveCart();
+        updateCartUI();
+        renderMenu();
+
+        const cartModal = document.getElementById('cartModal');
+        if (cartModal && !cartModal.classList.contains('hidden') && state.modalView === 'cart') {
+          renderCartModal();
+        }
+      }
+
+      function removeFromCart(key) {
+        state.cart = state.cart.filter((item) => item.key !== key);
+        saveCart();
+        updateCartUI();
+        renderMenu();
+
+        const cartModal = document.getElementById('cartModal');
+        if (cartModal && !cartModal.classList.contains('hidden') && state.modalView === 'cart') {
+          renderCartModal();
+        }
+      }
+
+      // =====================================================================
+      // 5. РЕНДЕР КАРТОЧЕК ШАУРМЫ И КОМБО (ЕДИНЫЙ ВИЗУАЛЬНЫЙ ФОРМАТ)
+      // =====================================================================
+      function createCard(item) {
+        const sIdx = getSizeIdx(item);
+        const activeSize = item.sizes[sIdx];
+        const key = `${item.id}|${activeSize.label}`;
+        const cartEntry = state.cart.find((entry) => entry.key === key);
+        const qty = cartEntry ? cartEntry.qty : 0;
+
+        const hitBadge = item.isHit
+          ? `<span class="absolute top-3 right-3 w-10 h-10 rounded-full bg-[#D92B24] text-white font-display text-[11px] font-extrabold flex items-center justify-center shadow-lg">ХИТ</span>`
+          : '';
+
+        const lightBgVignette = item.isLightBg
+          ? `<div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at center, transparent 52%, rgba(24,24,24,0.42) 100%);"></div>`
+          : '';
+
+        const sizePills = item.sizes
+          .map((sz, idx) => {
+            const isSelected = idx === sIdx;
+            const cls = isSelected
+              ? 'size-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#ECC92B] text-[#141414] font-display text-[11px] font-extrabold cursor-pointer transition-colors'
+              : 'size-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#181818] border border-white/[0.08] text-[#A8A8A8] hover:text-white hover:border-[#ECC92B]/50 font-display text-[11px] font-semibold cursor-pointer transition-colors';
+            return `<button type="button" data-sidx="${idx}" class="${cls}">${sz.label} <span class="${isSelected ? 'opacity-80 font-semibold' : 'opacity-60 font-normal'}">${sz.weight}</span></button>`;
+          })
+          .join('');
+
+        const actionBtn =
+          qty > 0
+            ? `
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-delta="-1" aria-label="Уменьшить количество" class="step-btn w-10 h-10 rounded-xl bg-[#181818] border border-white/[0.1] active:scale-95 hover:border-[#D92B24] text-white font-display font-bold flex items-center justify-center cursor-pointer transition-all">−</button>
+                <span class="w-6 text-center font-display text-sm font-extrabold text-white tabular-nums">${qty}</span>
+                <button type="button" data-delta="1" aria-label="Увеличить количество" class="step-btn w-10 h-10 rounded-xl bg-[#ECC92B] hover:bg-[#F6D749] active:scale-95 text-[#141414] font-display font-extrabold flex items-center justify-center cursor-pointer transition-all">+</button>
+              </div>
+            `
+            : `
+              <button type="button" class="buy-btn min-h-[42px] px-5 rounded-xl bg-[#ECC92B] hover:bg-[#F6D749] active:scale-95 text-[#141414] font-display text-sm font-extrabold transition-all cursor-pointer shrink-0">
+                Купить
+              </button>
+            `;
+
+        const card = document.createElement('article');
+        card.className = 'card-surface overflow-hidden flex flex-col';
+        card.innerHTML = `
+          <div class="relative aspect-[4/3] w-full photo-fallback overflow-hidden">
+            <img
+              src="${item.photo}"
+              alt="${item.name}"
+              loading="lazy"
+              style="${item.photoStyle || ''}"
+              class="w-full h-full object-cover"
+              onerror="this.onerror=null;this.src='${FALLBACK_PHOTO}';"
+            />
+            ${lightBgVignette}
+            <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#222222] to-transparent pointer-events-none"></div>
+            ${hitBadge}
+          </div>
+
+          <div class="px-4 sm:px-5 pt-4 pb-4 sm:pb-5 flex flex-col flex-1">
+            <h3 class="font-display text-[18px] sm:text-[19px] font-extrabold text-white leading-snug mb-1.5">
+              ${item.name}
+            </h3>
+
+            <p class="text-[13px] text-[#D49B66] leading-[1.45] mb-3.5">
+              ${item.desc}
+            </p>
+
+            <!-- Размеры -->
+            <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
+              ${sizePills}
+            </div>
+
+            <!-- Отдельная удобная кнопка добавок для мобильных -->
+            <div class="mb-3">
+              <button
+                type="button"
+                class="addons-btn inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-lg bg-[#181818] border border-[#ECC92B]/30 hover:border-[#ECC92B] active:scale-[0.98] font-display text-xs font-bold text-[#ECC92B] transition-all cursor-pointer"
+              >+ Добавки и убрать</button>
+            </div>
+
+            <!-- Цена и кнопка покупки -->
+            <div class="mt-auto pt-3 border-t border-white/[0.06] flex items-center justify-between gap-3">
+              <span class="font-display text-[22px] font-extrabold text-white tabular-nums leading-none">
+                ${formatPrice(activeSize.price)}
+              </span>
+              ${actionBtn}
+            </div>
+          </div>
+        `;
+
+        const quickAdd = () => {
+          addToCart({
+            key,
+            id: item.id,
+            name: item.name,
+            price: activeSize.price,
+            details: `${activeSize.label} (${activeSize.weight})`,
+          });
+          renderMenu();
+        };
+
+        const buyBtn = card.querySelector('.buy-btn');
+        if (buyBtn) {
+          buyBtn.addEventListener('click', quickAdd);
+        }
+
+        card.querySelectorAll('.size-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedSizes[item.id] = Number(btn.dataset.sidx);
+            renderMenu();
+          });
+        });
+
+        card.querySelectorAll('.step-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            changeQty(key, Number(btn.dataset.delta));
+          });
+        });
+
+        const addonsBtn = card.querySelector('.addons-btn');
+        if (addonsBtn) {
+          addonsBtn.addEventListener('click', () => {
+            openAddonsModal(item);
+          });
+        }
+
+        return card;
+      }
+
+      function createComboCard(item) {
+        const activeSauce = getSelectedSauce(item);
+        const key = `${item.id}|${activeSauce}`;
+        const cartEntry = state.cart.find((entry) => entry.key === key);
+        const qty = cartEntry ? cartEntry.qty : 0;
+
+        const hitBadge = item.isHit
+          ? `<span class="absolute top-3 right-3 w-10 h-10 rounded-full bg-[#D92B24] text-white font-display text-[11px] font-extrabold flex items-center justify-center shadow-lg">ХИТ</span>`
+          : '';
+
+        const saucePills = COMBO_SAUCES.map((sauce) => {
+          const isSelected = sauce === activeSauce;
+          const cls = isSelected
+            ? 'sauce-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#ECC92B] text-[#141414] font-display text-[11px] font-extrabold cursor-pointer transition-colors'
+            : 'sauce-btn min-h-[34px] px-2.5 py-1 rounded-lg bg-[#181818] border border-white/[0.08] text-[#A8A8A8] hover:text-white hover:border-[#ECC92B]/50 font-display text-[11px] font-semibold cursor-pointer transition-colors';
+          return `<button type="button" data-sauce="${sauce}" class="${cls}">${sauce}</button>`;
+        }).join('');
+
+        const actionBtn =
+          qty > 0
+            ? `
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-delta="-1" aria-label="Уменьшить количество" class="step-btn w-10 h-10 rounded-xl bg-[#181818] border border-white/[0.1] active:scale-95 hover:border-[#D92B24] text-white font-display font-bold flex items-center justify-center cursor-pointer transition-all">−</button>
+                <span class="w-6 text-center font-display text-sm font-extrabold text-white tabular-nums">${qty}</span>
+                <button type="button" data-delta="1" aria-label="Увеличить количество" class="step-btn w-10 h-10 rounded-xl bg-[#ECC92B] hover:bg-[#F6D749] active:scale-95 text-[#141414] font-display font-extrabold flex items-center justify-center cursor-pointer transition-all">+</button>
+              </div>
+            `
+            : `
+              <button type="button" class="buy-btn min-h-[42px] px-5 rounded-xl bg-[#ECC92B] hover:bg-[#F6D749] active:scale-95 text-[#141414] font-display text-sm font-extrabold transition-all cursor-pointer shrink-0">
+                Купить
+              </button>
+            `;
+
+        const card = document.createElement('article');
+        card.className = 'card-surface overflow-hidden flex flex-col';
+        card.innerHTML = `
+          <div class="relative aspect-[4/3] w-full photo-fallback overflow-hidden">
+            <img
+              src="${item.photo}"
+              alt="${item.name}"
+              loading="lazy"
+              class="w-full h-full object-cover"
+              onerror="this.onerror=null;this.src='${FALLBACK_PHOTO}';"
+            />
+            <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#222222] to-transparent pointer-events-none"></div>
+            ${hitBadge}
+          </div>
+
+          <div class="px-4 sm:px-5 pt-4 pb-4 sm:pb-5 flex flex-col flex-1">
+            <h3 class="font-display text-[18px] sm:text-[19px] font-extrabold text-white leading-snug mb-1.5">
+              ${item.name}
+            </h3>
+
+            <p class="text-[13px] text-[#D49B66] leading-[1.45] mb-3.5">
+              ${item.desc}
+            </p>
+
+            <!-- Выбор соуса -->
+            <div class="mb-3">
+              <div class="font-display text-[11px] font-bold uppercase tracking-wider text-[#A8A8A8] mb-1.5">Соус на выбор</div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${saucePills}
+              </div>
+            </div>
+
+            <!-- Цена и кнопка покупки -->
+            <div class="mt-auto pt-3 border-t border-white/[0.06] flex items-center justify-between gap-3">
+              <span class="font-display text-[22px] font-extrabold text-white tabular-nums leading-none">
+                ${formatPrice(item.price)}
+              </span>
+              ${actionBtn}
+            </div>
+          </div>
+        `;
+
+        const quickAdd = () => {
+          addToCart({
+            key,
+            id: item.id,
+            name: item.name,
+            price: item.price,
+            details: `Соус: ${activeSauce}`,
+          });
+          renderMenu();
+        };
+
+        const buyBtn = card.querySelector('.buy-btn');
+        if (buyBtn) {
+          buyBtn.addEventListener('click', quickAdd);
+        }
+
+        card.querySelectorAll('.sauce-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedSauces[item.id] = btn.dataset.sauce;
+            renderMenu();
+          });
+        });
+
+        card.querySelectorAll('.step-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            changeQty(key, Number(btn.dataset.delta));
+          });
+        });
+
+        return card;
+      }
+
+      function renderCategoryTabs() {
+        const tabsEl = document.getElementById('categoryTabs');
+        if (!tabsEl) return;
+        tabsEl.innerHTML = '';
+
+        CATEGORIES.forEach((cat) => {
+          const isActive = state.activeCategory === cat.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = cat.label;
+          btn.className = isActive
+            ? 'inline-flex items-center justify-center shrink-0 min-h-[40px] bg-[#ECC92B] text-[#141414] font-display font-bold text-sm rounded-full px-5 sm:px-6 py-2 shadow-sm cursor-pointer transition-colors'
+            : 'inline-flex items-center justify-center shrink-0 min-h-[40px] bg-[#222222] border border-[#2E2E2E] hover:border-[#ECC92B]/60 text-[#A8A8A8] hover:text-white font-display font-semibold text-sm rounded-full px-5 sm:px-6 py-2 cursor-pointer transition-colors';
+
+          btn.addEventListener('click', () => {
+            state.activeCategory = cat.id;
+            renderMenu();
+          });
+
+          tabsEl.appendChild(btn);
+        });
+      }
+
+      function renderMenu() {
+        renderCategoryTabs();
+
+        const shawarmaSection = document.getElementById('shawarmaSection');
+        const comboSection = document.getElementById('comboSection');
+        const grid = document.getElementById('menuGrid');
+        const comboGrid = document.getElementById('comboGrid');
+
+        const showShawarma = state.activeCategory === 'all' || state.activeCategory === 'shawarma';
+        const showCombo = state.activeCategory === 'all' || state.activeCategory === 'combo';
+
+        if (shawarmaSection) shawarmaSection.classList.toggle('hidden', !showShawarma);
+        if (comboSection) comboSection.classList.toggle('hidden', !showCombo);
+
+        if (grid && showShawarma) {
+          grid.innerHTML = '';
+          MENU_ITEMS.forEach((item) => grid.appendChild(createCard(item)));
+        }
+
+        if (comboGrid && showCombo) {
+          comboGrid.innerHTML = '';
+          COMBO_ITEMS.forEach((item) => comboGrid.appendChild(createComboCard(item)));
+        }
+      }
+
+      // =====================================================================
+      // 6. МОДАЛКА ДОБАВОК И ИСКЛЮЧЕНИЙ
+      // =====================================================================
+      function openAddonsModal(item) {
+        state.amItem = item;
+        state.amLavash = 'Сырный лаваш';
+        state.amAddons = new Set();
+        state.amExclusions = new Set();
+        renderAddonsModal();
+        document.getElementById('addonsModal').classList.remove('hidden');
+        syncBodyScrollLock();
+      }
+
+      function closeAddonsModal() {
+        document.getElementById('addonsModal').classList.add('hidden');
+        state.amItem = null;
+        syncBodyScrollLock();
+      }
+
+      function renderAddonsModal() {
+        const item = state.amItem;
+        if (!item) return;
+
+        const sz = item.sizes[getSizeIdx(item)];
+        document.getElementById('amTitle').textContent = item.name;
+        document.getElementById('amSubtitle').textContent = `${sz.label} (${sz.weight}) · ${formatPrice(sz.price)}`;
+
+        // Выбор лаваша для Сырной шаурмы
+        const lavWrap = document.getElementById('amLavashWrap');
+        if (item.hasLavashChoice) {
+          lavWrap.classList.remove('hidden');
+          const lavBtns = document.getElementById('amLavashBtns');
+          lavBtns.innerHTML = '';
+          ['Сырный лаваш', 'Обычный лаваш'].forEach((lv) => {
+            const on = state.amLavash === lv;
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = lv;
+            b.className = on
+              ? 'min-h-[44px] py-2.5 px-3 rounded-xl bg-[#ECC92B] text-[#141414] font-display text-xs font-extrabold cursor-pointer transition-colors'
+              : 'min-h-[44px] py-2.5 px-3 rounded-xl bg-[#181818] border border-white/[0.08] text-[#A8A8A8] text-xs font-medium cursor-pointer transition-colors';
+            b.addEventListener('click', () => {
+              state.amLavash = lv;
+              renderAddonsModal();
+            });
+            lavBtns.appendChild(b);
+          });
+        } else {
+          lavWrap.classList.add('hidden');
+        }
+
+        // Платные добавки
+        const list = document.getElementById('amAddonsList');
+        list.innerHTML = '';
+        SHAWARMA_ADDONS.forEach((ad) => {
+          const on = state.amAddons.has(ad.id);
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = on
+            ? 'min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#ECC92B]/15 border border-[#ECC92B] text-white text-sm font-medium cursor-pointer transition-colors'
+            : 'min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#181818] border border-white/[0.08] hover:border-[#ECC92B]/50 text-[#A8A8A8] text-sm cursor-pointer transition-colors';
+          b.innerHTML = `
+            <span>${on ? '✓ ' : ''}${ad.name}</span>
+            <span class="font-display text-xs font-bold ${on ? 'text-[#ECC92B]' : 'text-[#A8A8A8]'}">+${formatPrice(ad.price)}</span>
+          `;
+          b.addEventListener('click', () => {
+            if (on) state.amAddons.delete(ad.id);
+            else state.amAddons.add(ad.id);
+            renderAddonsModal();
+          });
+          list.appendChild(b);
+        });
+
+        // Бесплатные исключения
+        const exclList = document.getElementById('amExclusionsList');
+        exclList.innerHTML = '';
+        FREE_EXCLUSIONS.forEach((ex) => {
+          const on = state.amExclusions.has(ex);
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = (on ? '✓ ' : '') + ex;
+          b.className = on
+            ? 'min-h-[40px] px-3.5 py-2 rounded-xl bg-[#D92B24]/20 border border-[#D92B24] text-white text-xs font-semibold cursor-pointer transition-colors'
+            : 'min-h-[40px] px-3.5 py-2 rounded-xl bg-[#181818] border border-white/[0.08] text-[#A8A8A8] hover:text-white text-xs font-medium cursor-pointer transition-colors';
+          b.addEventListener('click', () => {
+            if (on) state.amExclusions.delete(ex);
+            else state.amExclusions.add(ex);
+            renderAddonsModal();
+          });
+          exclList.appendChild(b);
+        });
+
+        let total = sz.price;
+        state.amAddons.forEach((id) => {
+          const found = SHAWARMA_ADDONS.find((x) => x.id === id);
+          if (found) total += found.price;
+        });
+        document.getElementById('amTotalPrice').textContent = formatPrice(total);
+      }
+
+      // =====================================================================
+      // 7. КОРЗИНА, ОФОРМЛЕНИЕ И СТАТУС ЗАКАЗА
+      // =====================================================================
+      function openCartModal() {
+        if (state.modalView !== 'status') {
+          state.modalView = 'cart';
+        }
+        renderCartModal();
+        document.getElementById('cartModal').classList.remove('hidden');
+        syncBodyScrollLock();
+      }
+
+      function closeCartModal() {
+        document.getElementById('cartModal').classList.add('hidden');
+        syncBodyScrollLock();
+      }
+
+      function buildTelegramText(order) {
+        const lines = [
+          `🔥 Новый предзаказ №${order.number}`,
+          `📍 ${SHOP_CONFIG.SHOP_NAME}`,
+          `🕒 Время: ${order.time}`,
+          `————————————`,
+        ];
+        order.items.forEach((it, i) => {
+          lines.push(`${i + 1}. ${it.name} × ${it.qty} — ${formatPrice(it.price * it.qty)}`);
+          if (it.details) lines.push(`   ${it.details}`);
+        });
+        lines.push(`————————————`);
+        lines.push(`Итого: ${formatPrice(order.total)} (${order.paymentMethod})`);
+        lines.push(`Клиент: ${order.name}, ${order.phone}`);
+        if (order.comment) lines.push(`Комментарий: ${order.comment}`);
+        return lines.join('\n');
+      }
+
+      function renderCartModal(errorMsg = '') {
+        const body = document.getElementById('cartModalBody');
+        const title = document.getElementById('cartModalTitle');
+
+        // --- ЭКРАН ПОДТВЕРЖДЕНИЯ ЗАКАЗА ---
+        if (state.modalView === 'status' && state.activeOrder) {
+          const order = state.activeOrder;
+          title.textContent = `Заказ №${order.number}`;
+          const isRealBot = Boolean(SHOP_CONFIG.TELEGRAM_BOT_TOKEN && SHOP_CONFIG.TELEGRAM_CHAT_ID);
+          const receipt = escapeHtml(buildTelegramText(order));
+
+          body.innerHTML = `
+            <div class="space-y-4">
+              <div id="statusBox" class="p-4 rounded-xl bg-[#181818] border border-[#ECC92B]/60 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div id="statusTitle" class="font-display text-base font-extrabold text-[#ECC92B]">
+                    Передано на кухню · Заказ №${order.number}
+                  </div>
+                  <span id="statusTime" class="font-display text-xs font-bold text-[#A8A8A8] tabular-nums shrink-0">
+                    ${order.time}
+                  </span>
+                </div>
+                <p id="statusDesc" class="text-xs text-[#A8A8A8]">
+                  Оплата (${order.paymentMethod.toLowerCase()}): ${formatPrice(order.total)}.
+                </p>
+                <div id="readyMsgRow" class="hidden pt-2.5 mt-2 border-t border-white/[0.08]">
+                  <div class="font-display text-sm sm:text-base font-extrabold text-[#27AE60]">
+                    Подходите через 15–20 минут
+                  </div>
+                </div>
+              </div>
+
+              <!-- Краткий состав заказа -->
+              <div class="p-3.5 rounded-xl bg-[#181818] border border-white/[0.06] space-y-1.5 text-xs">
+                ${order.items
+                  .map(
+                    (it) => `
+                    <div class="flex justify-between gap-2">
+                      <span class="text-white/90">${escapeHtml(it.name)} × ${it.qty} ${it.details ? `<span class="text-[#A8A8A8]">(${escapeHtml(it.details)})</span>` : ''}</span>
+                      <span class="font-display font-bold text-white shrink-0">${formatPrice(it.price * it.qty)}</span>
+                    </div>
+                  `
+                  )
+                  .join('')}
+              </div>
+
+              ${
+                !isRealBot
+                  ? `
+                    <details class="rounded-xl border border-white/[0.08] bg-[#181818] overflow-hidden">
+                      <summary class="px-4 py-3 font-display text-xs font-bold text-[#A8A8A8] cursor-pointer select-none hover:text-white">
+                        Ответить как кассир (Telegram)
+                      </summary>
+                      <div class="p-4 pt-0 space-y-3 border-t border-white/[0.08]">
+                        <pre class="mt-3 p-3 rounded-lg bg-[#212121] text-[11px] text-[#A8A8A8] font-mono whitespace-pre-wrap leading-relaxed">${receipt}</pre>
+                        <div class="grid grid-cols-2 gap-2">
+                          <button type="button" data-act="ok" class="cashier-btn min-h-[42px] py-2.5 px-3 rounded-lg bg-white/[0.08] hover:bg-[#27AE60] text-white text-xs font-semibold cursor-pointer transition-colors">✅ Принять</button>
+                          <button type="button" data-act="no" class="cashier-btn min-h-[42px] py-2.5 px-3 rounded-lg bg-white/[0.08] hover:bg-[#D92B24] text-white text-xs font-semibold cursor-pointer transition-colors">❌ Отменить</button>
+                        </div>
+                      </div>
+                    </details>
+                  `
+                  : ''
+              }
+
+              <button id="doneOrderBtn" type="button" class="w-full min-h-[46px] rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-white font-display text-sm font-bold cursor-pointer transition-colors">
+                Вернуться в меню
+              </button>
+            </div>
+          `;
+
+          document.getElementById('doneOrderBtn').addEventListener('click', () => {
+            state.modalView = 'cart';
+            state.activeOrder = null;
+            closeCartModal();
+          });
+
+          body.querySelectorAll('.cashier-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const act = btn.dataset.act;
+              const box = document.getElementById('statusBox');
+              const stTitle = document.getElementById('statusTitle');
+              const stDesc = document.getElementById('statusDesc');
+              const stTime = document.getElementById('statusTime');
+              const readyMsgRow = document.getElementById('readyMsgRow');
+              const nowTime = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+
+              if (act === 'ok') {
+                box.className = 'p-4 rounded-xl bg-[#181818] border border-[#27AE60] space-y-2';
+                stTitle.className = 'font-display text-base font-extrabold text-[#27AE60]';
+                stTitle.textContent = `✅ Заказ №${order.number} принят`;
+                if (stTime) stTime.textContent = nowTime;
+                stDesc.textContent = `Готовится · К оплате (${order.paymentMethod.toLowerCase()}): ${formatPrice(order.total)}.`;
+                readyMsgRow.classList.remove('hidden');
+              } else {
+                box.className = 'p-4 rounded-xl bg-[#181818] border border-[#D92B24] space-y-2';
+                stTitle.className = 'font-display text-base font-extrabold text-[#D92B24]';
+                stTitle.textContent = `❌ Заказ №${order.number} отменён`;
+                if (stTime) stTime.textContent = nowTime;
+                stDesc.textContent = `Позвоните для уточнения: ${SHOP_CONFIG.PHONE}`;
+                readyMsgRow.classList.add('hidden');
+              }
+            });
+          });
+
+          return;
+        }
+
+        // --- ПУСТАЯ КОРЗИНА ---
+        if (state.cart.length === 0) {
+          title.textContent = 'Корзина';
+          body.innerHTML = `
+            <div class="py-10 text-center space-y-3">
+              <p class="text-sm text-[#A8A8A8]">Корзина пока пуста</p>
+              <button id="emptyCloseBtn" type="button" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#ECC92B] hover:bg-[#F6D749] text-[#141414] font-display text-sm font-extrabold cursor-pointer transition-colors">
+                Перейти в меню
+              </button>
+            </div>
+          `;
+          document.getElementById('emptyCloseBtn').addEventListener('click', closeCartModal);
+          return;
+        }
+
+        // --- КОРЗИНА И ФОРМА ОФОРМЛЕНИЯ ---
+        const isLoading = state.modalView === 'loading';
+        const totalFormatted = formatPrice(getTotalPrice());
+        title.textContent = `Корзина · ${getTotalCount()} шт`;
+
+        body.innerHTML = `
+          <form id="orderForm" class="space-y-5">
+            <!-- Список добавленных позиций -->
+            <div class="space-y-2.5">
+              ${state.cart
+                .map(
+                  (it) => `
+                  <div class="p-3 rounded-xl bg-[#181818] border border-white/[0.06] flex items-center justify-between gap-2.5">
+                    <div class="min-w-0 flex-1">
+                      <div class="font-display text-sm font-bold text-white truncate">${escapeHtml(it.name)}</div>
+                      ${it.details ? `<div class="text-xs text-[#A8A8A8] mt-0.5 break-words">${escapeHtml(it.details)}</div>` : ''}
+                      <div class="font-display text-xs font-extrabold text-[#ECC92B] mt-1 tabular-nums">${formatPrice(it.price * it.qty)}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" data-key="${escapeHtml(it.key)}" data-delta="-1" aria-label="Уменьшить" class="c-step w-9 h-9 rounded-lg bg-[#212121] border border-white/[0.08] text-white font-display font-bold cursor-pointer">−</button>
+                      <span class="w-5 text-center font-display text-xs font-extrabold text-white tabular-nums">${it.qty}</span>
+                      <button type="button" data-key="${escapeHtml(it.key)}" data-delta="1" aria-label="Увеличить" class="c-step w-9 h-9 rounded-lg bg-[#ECC92B] text-[#141414] font-display font-extrabold cursor-pointer">+</button>
+                      <button type="button" data-key="${escapeHtml(it.key)}" aria-label="Удалить" class="c-del ml-0.5 w-9 h-9 rounded-lg text-[#A8A8A8] hover:text-[#D92B24] text-xs cursor-pointer" title="Удалить">✕</button>
+                    </div>
+                  </div>
+                `
+                )
+                .join('')}
+            </div>
+
+            <!-- Оплата при получении -->
+            <div class="space-y-2">
+              <div class="font-display text-xs font-bold uppercase tracking-wider text-[#A8A8A8]">Оплата при получении</div>
+              <div class="grid grid-cols-2 gap-2">
+                ${['Картой', 'Наличными']
+                  .map(
+                    (p) => `
+                    <button type="button" data-pay="${p}" class="pay-btn min-h-[44px] py-2.5 px-3 rounded-xl font-display text-xs font-bold cursor-pointer transition-colors ${
+                      state.paymentMethod === p
+                        ? 'bg-[#ECC92B] text-[#141414]'
+                        : 'bg-[#181818] border border-white/[0.08] text-[#A8A8A8]'
+                    }">${p}</button>
+                  `
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <!-- Имя, телефон, комментарий -->
+            <div class="space-y-2.5">
+              <input
+                id="fName"
+                type="text"
+                required
+                autocomplete="name"
+                enterkeyhint="next"
+                value="${escapeHtml(state.customerName)}"
+                placeholder="Ваше имя"
+                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#181818] border border-white/[0.08] focus:border-[#ECC92B] focus:outline-none text-white placeholder-[#7A7A7A]"
+              />
+              <input
+                id="fPhone"
+                type="tel"
+                inputmode="tel"
+                required
+                autocomplete="tel"
+                enterkeyhint="next"
+                value="${escapeHtml(state.customerPhone)}"
+                placeholder="+375 (__) ___-__-__"
+                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#181818] border border-white/[0.08] focus:border-[#ECC92B] focus:outline-none text-white placeholder-[#7A7A7A]"
+              />
+              <input
+                id="fComment"
+                type="text"
+                enterkeyhint="done"
+                value="${escapeHtml(state.customerComment)}"
+                placeholder="Комментарий к заказу (необязательно)"
+                class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#181818] border border-white/[0.08] focus:border-[#ECC92B] focus:outline-none text-white placeholder-[#7A7A7A]"
+              />
+            </div>
+
+            ${
+              errorMsg
+                ? `<div class="p-3 rounded-xl bg-[#D92B24]/15 border border-[#D92B24]/50 text-xs text-red-200">${escapeHtml(errorMsg)}</div>`
+                : ''
+            }
+
+            <div class="pt-2 border-t border-white/[0.08]">
+              <button
+                type="submit"
+                ${isLoading ? 'disabled' : ''}
+                class="w-full min-h-[48px] rounded-xl bg-[#ECC92B] hover:bg-[#F6D749] active:scale-[0.99] text-[#141414] font-display font-extrabold text-sm transition-all cursor-pointer disabled:opacity-60"
+              >
+                ${isLoading ? 'Отправляем заказ...' : `Оформить предзаказ — ${totalFormatted}`}
+              </button>
+            </div>
+          </form>
+        `;
+
+        const fNameEl = document.getElementById('fName');
+        const fPhoneEl = document.getElementById('fPhone');
+        const fCommentEl = document.getElementById('fComment');
+
+        if (fNameEl) {
+          fNameEl.addEventListener('input', (e) => {
+            state.customerName = e.target.value;
+          });
+        }
+        if (fPhoneEl) {
+          fPhoneEl.addEventListener('input', (e) => {
+            state.customerPhone = e.target.value;
+          });
+        }
+        if (fCommentEl) {
+          fCommentEl.addEventListener('input', (e) => {
+            state.customerComment = e.target.value;
+          });
+        }
+
+        body.querySelectorAll('.c-step').forEach((b) => {
+          b.addEventListener('click', () => changeQty(b.dataset.key, Number(b.dataset.delta)));
+        });
+
+        body.querySelectorAll('.c-del').forEach((b) => {
+          b.addEventListener('click', () => removeFromCart(b.dataset.key));
+        });
+
+        body.querySelectorAll('.pay-btn').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.paymentMethod = b.dataset.pay;
+            renderCartModal();
+          });
+        });
+
+        document.getElementById('orderForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const name = state.customerName.trim();
+          const phone = state.customerPhone.trim();
+          const comment = state.customerComment.trim();
+
+          if (!name || phone.replace(/\D/g, '').length < 9) {
+            renderCartModal('Укажите имя и корректный номер телефона');
+            return;
+          }
+
+          state.modalView = 'loading';
+          renderCartModal();
+
+          const order = {
+            number: Math.floor(10 + Math.random() * 89),
+            time: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
+            items: state.cart.map((x) => ({ ...x })),
+            total: getTotalPrice(),
+            name,
+            phone,
+            comment,
+            paymentMethod: state.paymentMethod,
+          };
+
+          if (SHOP_CONFIG.TELEGRAM_BOT_TOKEN && SHOP_CONFIG.TELEGRAM_CHAT_ID) {
+            try {
+              const res = await fetch(
+                `https://api.telegram.org/bot${SHOP_CONFIG.TELEGRAM_BOT_TOKEN}/sendMessage`,
+                {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    chat_id: SHOP_CONFIG.TELEGRAM_CHAT_ID,
+                    text: buildTelegramText(order),
+                  }),
+                }
+              );
+              if (!res.ok) throw new Error('TG error');
+            } catch (_) {
+              state.modalView = 'cart';
+              renderCartModal(`Ошибка отправки. Позвоните нам: ${SHOP_CONFIG.PHONE}`);
+              return;
+            }
+          } else {
+            await new Promise((r) => setTimeout(r, 350));
+          }
+
+          state.activeOrder = order;
+          state.cart = [];
+          state.customerComment = '';
+          saveCart();
+          updateCartUI();
+          renderMenu();
+          state.modalView = 'status';
+          renderCartModal();
+        });
+      }
+
+      // =====================================================================
+      // 8. ИНИЦИАЛИЗАЦИЯ
+      // =====================================================================
+      function init() {
+        loadCart();
+        renderMenu();
+        updateCartUI();
+
+        const headerCartBtn = document.getElementById('headerCartBtn');
+        const openCartBtn = document.getElementById('openCartBtn');
+        const cartCloseBtn = document.getElementById('cartCloseBtn');
+        const cartModal = document.getElementById('cartModal');
+        const amCloseBtn = document.getElementById('amCloseBtn');
+        const addonsModal = document.getElementById('addonsModal');
+        const amConfirmBtn = document.getElementById('amConfirmBtn');
+
+        if (headerCartBtn) headerCartBtn.addEventListener('click', openCartModal);
+        if (openCartBtn) openCartBtn.addEventListener('click', openCartModal);
+        if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCartModal);
+        if (cartModal) {
+          cartModal.addEventListener('click', (e) => {
+            if (e.target.id === 'cartModal') closeCartModal();
+          });
+        }
+
+        if (amCloseBtn) amCloseBtn.addEventListener('click', closeAddonsModal);
+        if (addonsModal) {
+          addonsModal.addEventListener('click', (e) => {
+            if (e.target.id === 'addonsModal') closeAddonsModal();
+          });
+        }
+
+        if (amConfirmBtn) {
+          amConfirmBtn.addEventListener('click', () => {
+            const item = state.amItem;
+            if (!item) return;
+
+            const sz = item.sizes[getSizeIdx(item)];
+            let finalPrice = sz.price;
+            const parts = [`${sz.label} (${sz.weight})`];
+
+            if (item.hasLavashChoice) parts.push(state.amLavash);
+
+            if (state.amAddons.size > 0) {
+              const names = [];
+              state.amAddons.forEach((id) => {
+                const found = SHAWARMA_ADDONS.find((x) => x.id === id);
+                if (found) {
+                  finalPrice += found.price;
+                  names.push(`+${found.name}`);
+                }
+              });
+              parts.push(names.join(', '));
+            }
+
+            if (state.amExclusions.size > 0) {
+              parts.push(Array.from(state.amExclusions).join(', '));
+            }
+
+            const details = parts.join(' · ');
+            addToCart({
+              key: `${item.id}|${details}`,
+              id: item.id,
+              name: item.name,
+              price: finalPrice,
+              details,
+            });
+
+            closeAddonsModal();
+            renderMenu();
+          });
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeAddonsModal();
+            closeCartModal();
+          }
+        });
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
